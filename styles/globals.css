@@ -23,7 +23,7 @@ button { color:inherit; }
 .topSocial a { width:28px; height:28px; display:grid; place-items:center; border:1px solid transparent; border-radius:50%; color:var(--muted); font-size:13px; transition:color .2s,border-color .2s,transform .2s; }
 .topSocial a:hover { color:var(--accent); border-color:var(--line); transform:translateY(-2px); }
 .launchers { position:absolute; z-index:30; top:86px; right:24px; display:flex; flex-direction:column; gap:8px; }
-.launchers button { width:156px; border:1px solid transparent; background:transparent; padding:9px; text-align:left; cursor:pointer; font:500 13px DM Mono,monospace; color:var(--muted); transition:transform .2s,background .2s,color .2s; }
+.launchers button { width:190px; border:1px solid transparent; background:transparent; padding:9px; text-align:left; cursor:pointer; font:500 13px DM Mono,monospace; color:var(--muted); transition:transform .2s,background .2s,color .2s; }
 .launchers button:hover { transform:translateX(-5px); }
 .launchers button:hover,.launchers .selected { border-color:var(--line); background:var(--panel); color:var(--ink); }
 .launchers span { display:inline-grid; place-items:center; width:27px; height:27px; margin-right:9px; border:1px solid var(--line); color:var(--accent); }
@@ -31,7 +31,7 @@ button { color:inherit; }
 .deskWindow.isActive { box-shadow:7px 7px 0 color-mix(in srgb,var(--accent) 55%,transparent); }
 .deskWindow.isClosed { display:none; }
 .aboutWindow { width:min(515px,calc(100vw - 32px)); }
-.bookWindow { width:min(475px,calc(100vw - 32px)); }.modelsWindow { width:min(520px,calc(100vw - 32px)); }.runningWindow { width:min(650px,calc(100vw - 32px)); }.projectsWindow { width:min(520px,calc(100vw - 32px)); }
+.publicationsWindow { width:min(700px,calc(100vw - 32px)); }.modelsWindow { width:min(520px,calc(100vw - 32px)); }.runningWindow { width:min(650px,calc(100vw - 32px)); }.projectsWindow { width:min(520px,calc(100vw - 32px)); }
 .contactWindow { width:min(420px,calc(100vw - 32px)); }
 .windowBar { height:39px; display:flex; align-items:center; gap:10px; padding:0 8px 0 12px; border-bottom:1px solid var(--ink); background:var(--ink); color:var(--paper); font:500 11px DM Mono,monospace; letter-spacing:.08em; cursor:grab; user-select:none; touch-action:none; }
 .desktop.dark .windowBar,.projectsPage.dark .windowBar { border-bottom-color:var(--line); background:var(--paper); color:var(--ink); }
@@ -70,6 +70,14 @@ h2 { margin:0 0 18px; font-size:36px; line-height:1.15; letter-spacing:-.045em; 
 .workItem strong { font-size:13px; margin-bottom:3px; }
 .workItem small { font:400 9px DM Mono,monospace; color:var(--muted); }
 .workItem>svg { width:10px !important; height:10px !important; max-width:10px; max-height:10px; font-size:10px; color:var(--muted); }
+.publicationList { margin-top:10px; }
+.publicationSection { margin-top:26px; padding:19px 18px 18px; border:1px solid var(--line); background:color-mix(in srgb,var(--panel) 88%,var(--paper)); }
+.publicationSection.publicationHero { border-color:var(--ink); box-shadow:4px 4px 0 color-mix(in srgb,var(--accent) 28%,transparent); }
+.publicationSectionHeader { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--line); }
+.publicationSectionHeader .chartTitle { margin:0 !important; color:var(--accent) !important; }
+.publicationCount { color:var(--muted); font:500 9px DM Mono,monospace; letter-spacing:.08em; text-align:right; }
+.publicationSection .workItem.featured { margin-left:-18px; margin-right:-18px; padding-left:18px; padding-right:18px; }
+.publicationSection .projectLink { margin-top:18px; }
 .projectRole { padding:10px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--accent) !important; font:500 10px DM Mono,monospace !important; letter-spacing:.12em; }
 .projectLink { display:flex; justify-content:space-between; align-items:center; min-height:0; margin-top:22px; padding:13px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); color:inherit; text-decoration:none; font:500 13px/1.3 DM Mono,monospace; }
 .projectLink:hover { color:var(--accent); border-color:var(--accent); }
@@ -140,11 +148,15 @@ footer span:last-child { display:flex; align-items:center; gap:9px; margin-left:
   .launchers { top:auto; bottom:36px; left:0; right:0; height:96px; padding:6px; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); background:var(--paper); border-top:1px solid var(--line); gap:2px; }
   .launchers button { min-width:0; width:auto; text-align:center; padding:4px 1px; font-size:10px; }
   .launchers span { display:none; }
-  .deskWindow,.aboutWindow,.bookWindow,.modelsWindow,.runningWindow,.projectsWindow,.contactWindow { position:fixed; left:0 !important; right:0; top:auto !important; bottom:132px; width:100%; height:calc(100svh - 191px); max-height:none; border-left:0; border-right:0; border-bottom:0; box-shadow:none; border-radius:17px 17px 0 0; transform:translateY(0); }
+  .deskWindow,.aboutWindow,.publicationsWindow,.modelsWindow,.runningWindow,.projectsWindow,.contactWindow { position:fixed; left:0 !important; right:0; top:auto !important; bottom:132px; width:100%; height:calc(100svh - 191px); max-height:none; border-left:0; border-right:0; border-bottom:0; box-shadow:none; border-radius:17px 17px 0 0; transform:translateY(0); }
   .deskWindow:not(.isActive) { display:none; }
   .deskWindow.isActive { box-shadow:0 -8px 24px rgba(0,0,0,.12); }
   .windowBar { height:42px; border-radius:16px 16px 0 0; cursor:default; }
   .windowBody { padding:24px 22px 28px; height:calc(100% - 42px); max-height:none; overflow-y:auto; overscroll-behavior:contain; }
+  .publicationSection { margin-top:22px; padding:16px 13px 15px; }
+  .publicationSectionHeader { align-items:flex-start; flex-direction:column; gap:5px; }
+  .publicationCount { text-align:left; }
+  .publicationSection .workItem.featured { margin-left:-13px; margin-right:-13px; padding-left:13px; padding-right:13px; }
   .bookIntro { grid-template-columns:1fr 92px; }.bookIntro img { width:92px; }
   .projectsContent { padding:62px 22px 92px; }
   .projectsGrid { grid-template-columns:1fr; gap:16px; margin-top:52px; }

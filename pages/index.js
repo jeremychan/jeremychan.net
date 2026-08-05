@@ -8,7 +8,7 @@ import runningStats from "../data/runningStats.json";
 
 const panels = {
   about: { title: "about.txt", x: 7, y: 15, className: "aboutWindow" },
-  book: { title: "book.epub", x: 51, y: 10, className: "bookWindow" },
+  publications: { title: "publications.epub", x: 38, y: 10, className: "publicationsWindow" },
   projects: { title: "projects.py", x: 19, y: 30, className: "projectsWindow" },
   models: { title: "models.stl", x: 42, y: 52, className: "modelsWindow" },
   running: { title: "running.exe", x: 66, y: 35, className: "runningWindow" },
@@ -64,13 +64,50 @@ function About() {
   </>;
 }
 
-function Book() {
+function Publications() {
   return <>
-    <p className="eyebrow">MY BOOK</p>
-    <div className="bookIntro"><div><h2>The Prometheus<br /><span>Release.</span></h2><p className="projectRole">JEREMY CHAN · CELIA LIU</p></div><img src="https://prometheus.ceremydigital.com/assets/prometheus-cover.jpeg" alt="Cover of The Prometheus Release" /></div>
-    <p>In 2026, I decided to fulfil a long-held goal: to write a book. <em>The Prometheus Release</em> is like <em>The Phoenix Project</em>, but for the AI era. Set in London, it is a technology fable that brings the difficult lessons of AI transformation to life.</p>
-    <p>Set inside Fiscari’s race to rebuild a legacy tax product as an AI-native platform, the book asks what happens when AI makes a company faster than its judgement. It is about speed, hidden errors, accountability, and building systems people can actually trust.</p>
-    <a className="projectLink" href="https://prometheus.ceremydigital.com/" target="_blank" rel="noreferrer">Visit the book <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></a>
+    <p className="eyebrow">PUBLIC WORK</p>
+    <h2>Books, talks<br /><span>& writing.</span></h2>
+    <section className="publicationSection publicationHero">
+      <div className="publicationSectionHeader"><p className="chartTitle">BOOK</p><span className="publicationCount">2026 · paperback + hardcover</span></div>
+      <div className="bookIntro"><div><h2>The Prometheus<br /><span>Release.</span></h2><p className="projectRole">JEREMY CHAN · CELIA LIU</p></div><img src="https://prometheus.ceremydigital.com/assets/prometheus-cover.jpeg" alt="Cover of The Prometheus Release" /></div>
+      <p>In 2026, I fulfilled a long-held goal: to write a book. <em>The Prometheus Release</em> is a technology fable about AI transformation, software leadership and building systems people can trust.</p>
+      <p>Set inside Fiscari’s race to rebuild a legacy tax product as an AI-native platform, the book asks what happens when AI makes a company faster than its judgement. It is about speed, hidden errors, accountability, and building systems people can actually trust.</p>
+      <a className="projectLink" href="https://prometheus.ceremydigital.com/" target="_blank" rel="noreferrer">Visit the book <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></a>
+    </section>
+
+    <section className="publicationSection">
+      <div className="publicationSectionHeader"><p className="chartTitle">RECORDED TALKS</p><span className="publicationCount">2 talks · London Java Community</span></div>
+      <div className="publicationList">
+        <a className="workItem featured" href="https://www.youtube.com/watch?v=8fjR4gu2q34" target="_blank" rel="noreferrer">
+          <span className="workIndex">01</span>
+          <div><strong>Unicode and web security</strong><small>08 Sep 2020 · YouTube recording</small></div>
+          <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+        </a>
+        <a className="workItem" href="https://www.youtube.com/watch?v=BfvUmVIcKxk" target="_blank" rel="noreferrer">
+          <span className="workIndex">02</span>
+          <div><strong>Automating your life with Selenium</strong><small>24 Jul 2020 · Lightning talk recording</small></div>
+          <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+        </a>
+      </div>
+      <a className="projectLink" href="https://speakerdeck.com/ljcjug/get-to-know-the-unicode-monster-and-dont-let-it-harm-you-jeremy-chan" target="_blank" rel="noreferrer">View the Unicode slides <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></a>
+    </section>
+
+    <section className="publicationSection">
+      <div className="publicationSectionHeader"><p className="chartTitle">SELECTED WRITING</p><span className="publicationCount">2 articles · 2021</span></div>
+      <div className="publicationList">
+        <a className="workItem" href="https://levelup.gitconnected.com/how-google-authenticator-hmac-based-one-time-password-and-time-based-one-time-password-work-17c6bdef0deb" target="_blank" rel="noreferrer">
+          <span className="workIndex">03</span>
+          <div><strong>How Google Authenticator and TOTP work</strong><small>Level Up Coding · Security</small></div>
+          <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+        </a>
+        <a className="workItem" href="https://diylifetech.com/how-to-trigger-alexa-routine-from-apple-homekit-automation-and-control-non-homekit-devices-192c102ed753" target="_blank" rel="noreferrer">
+          <span className="workIndex">04</span>
+          <div><strong>Using Homebridge to connect Apple HomeKit to Alexa</strong><small>DIY Life Tech · Home automation</small></div>
+          <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+        </a>
+      </div>
+    </section>
   </>;
 }
 
@@ -154,7 +191,7 @@ function Projects() {
 }
 
 export default function Home() {
-  const [open, setOpen] = useState({ about: true, book: false, models: false, running: false, projects: false, contact: false });
+  const [open, setOpen] = useState({ about: true, publications: false, models: false, running: false, projects: false, contact: false });
   const [active, setActive] = useState("about");
   const [dark, setDark] = useState(false);
   const [positions, setPositions] = useState({});
@@ -184,7 +221,8 @@ export default function Home() {
   const move = (id, x, y) => setPositions(v => ({ ...v, [id]: { x: Math.max(8, Math.min(x, window.innerWidth - 260)), y: Math.max(62, Math.min(y, window.innerHeight - 80)) } }));
 
   useEffect(() => {
-    const id = window.location.hash.slice(1);
+    const hash = window.location.hash.slice(1);
+    const id = hash === "book" ? "publications" : hash;
     if (panels[id]) launch(id, false);
   }, []);
 
@@ -192,14 +230,18 @@ export default function Home() {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Person", "@id": "https://jeremychan.net/#person", name: "Jeremy Chan", url: "https://jeremychan.net/", image: "https://jeremychan.net/avatar-transparent.png", homeLocation: { "@type": "Place", name: "London, UK" }, knowsAbout: ["AI platforms", "AI integration", "Developer infrastructure", "Reliable systems", "Developer tooling", "Observability"], sameAs: ["https://www.linkedin.com/in/jeremycwchan/", "https://github.com/jeremychan", "https://www.strava.com/athletes/79204665", "https://makerworld.com/en/@RapidRender"] },
-      { "@type": "Book", name: "The Prometheus Release", url: "https://prometheus.ceremydigital.com/", image: "https://prometheus.ceremydigital.com/assets/prometheus-cover.jpeg", description: "A tech fable about AI transformation, software leadership, and building systems people can trust.", author: [{ "@id": "https://jeremychan.net/#person" }, { "@type": "Person", name: "Celia Liu" }] }
+      { "@type": "Book", name: "The Prometheus Release", url: "https://prometheus.ceremydigital.com/", image: "https://prometheus.ceremydigital.com/assets/prometheus-cover.jpeg", description: "A tech fable about AI transformation, software leadership, and building systems people can trust.", author: [{ "@id": "https://jeremychan.net/#person" }, { "@type": "Person", name: "Celia Liu" }] },
+      { "@type": "VideoObject", name: "LJC Short Talks - Unicode and Web Security", uploadDate: "2020-09-08", embedUrl: "https://www.youtube.com/embed/8fjR4gu2q34", contentUrl: "https://www.youtube.com/watch?v=8fjR4gu2q34", publisher: { "@type": "Organization", name: "London Java Community" }, subjectOf: { "@id": "https://speakerdeck.com/ljcjug/get-to-know-the-unicode-monster-and-dont-let-it-harm-you-jeremy-chan" } },
+      { "@type": "VideoObject", name: "Automating your life with Selenium - Lightning Talk", uploadDate: "2020-07-24", embedUrl: "https://www.youtube.com/embed/BfvUmVIcKxk", contentUrl: "https://www.youtube.com/watch?v=BfvUmVIcKxk", publisher: { "@type": "Organization", name: "London Java Community" } },
+      { "@type": "Article", headline: "How Google Authenticator, HMAC-Based One-time Password, and Time-based One-time Password Work", datePublished: "2021-02-28", url: "https://levelup.gitconnected.com/how-google-authenticator-hmac-based-one-time-password-and-time-based-one-time-password-work-17c6bdef0deb", author: { "@id": "https://jeremychan.net/#person" } },
+      { "@type": "Article", headline: "Using Homebridge to Connect Apple Homekit to Alexa and More", datePublished: "2021-03-10", url: "https://diylifetech.com/how-to-trigger-alexa-routine-from-apple-homekit-automation-and-control-non-homekit-devices-192c102ed753", author: { "@id": "https://jeremychan.net/#person" } }
     ]
   };
 
   return <>
     <Head>
       <title>Jeremy Chan — AI Platforms & Developer Infrastructure</title>
-      <meta name="description" content="Jeremy Chan builds AI platforms, developer infrastructure and reliable systems from London. Explore his book, 3D models and running data." />
+      <meta name="description" content="Jeremy Chan builds AI platforms, developer infrastructure and reliable systems from London. Explore his book, talks, technical writing, 3D models and running data." />
       <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       <link rel="canonical" href="https://jeremychan.net/" />
       <meta property="og:type" content="website" />
@@ -224,7 +266,7 @@ export default function Home() {
       </div>
 
       <div className="gridLines" aria-hidden="true" />
-      {Object.entries(panels).map(([id, p]) => <Window key={id} id={id} title={p.title} position={positions[id] || { x: `${p.x}%`, y: `${p.y}%` }} active={active === id} depth={Math.max(0, order.length - 1 - order.indexOf(id))} open={open[id]} onFocus={focus} onClose={close} onMove={move}>{id === "about" ? <About /> : id === "book" ? <Book /> : id === "models" ? <Models /> : id === "running" ? <Running /> : id === "projects" ? <Projects /> : <Contact />}</Window>)}
+      {Object.entries(panels).map(([id, p]) => <Window key={id} id={id} title={p.title} position={positions[id] || { x: `${p.x}%`, y: `${p.y}%` }} active={active === id} depth={Math.max(0, order.length - 1 - order.indexOf(id))} open={open[id]} onFocus={focus} onClose={close} onMove={move}>{id === "about" ? <About /> : id === "publications" ? <Publications /> : id === "models" ? <Models /> : id === "running" ? <Running /> : id === "projects" ? <Projects /> : <Contact />}</Window>)}
 
     </main>
   </>;
