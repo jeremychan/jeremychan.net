@@ -94,15 +94,26 @@ function Publications() {
     </section>
 
     <section className="publicationSection">
+      <div className="publicationSectionHeader"><p className="chartTitle">RESEARCH</p><span className="publicationCount">1 paper · FAST 14 · 2014</span></div>
+      <div className="publicationList">
+        <a className="workItem featured" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=suVfybAAAAAJ&citation_for_view=suVfybAAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noreferrer">
+          <span className="workIndex">03</span>
+          <div><strong>Parity Logging with Reserved Space</strong><small>USENIX FAST 14 · Erasure-coded clustered storage</small></div>
+          <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+        </a>
+      </div>
+    </section>
+
+    <section className="publicationSection">
       <div className="publicationSectionHeader"><p className="chartTitle">SELECTED WRITING</p><span className="publicationCount">2 articles · 2021</span></div>
       <div className="publicationList">
         <a className="workItem" href="https://levelup.gitconnected.com/how-google-authenticator-hmac-based-one-time-password-and-time-based-one-time-password-work-17c6bdef0deb" target="_blank" rel="noreferrer">
-          <span className="workIndex">03</span>
+          <span className="workIndex">04</span>
           <div><strong>How Google Authenticator and TOTP work</strong><small>Level Up Coding · Security</small></div>
           <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
         </a>
         <a className="workItem" href="https://diylifetech.com/how-to-trigger-alexa-routine-from-apple-homekit-automation-and-control-non-homekit-devices-192c102ed753" target="_blank" rel="noreferrer">
-          <span className="workIndex">04</span>
+          <span className="workIndex">05</span>
           <div><strong>Using Homebridge to connect Apple HomeKit to Alexa</strong><small>DIY Life Tech · Home automation</small></div>
           <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
         </a>
@@ -233,6 +244,7 @@ export default function Home() {
       { "@type": "Book", name: "The Prometheus Release", url: "https://prometheus.ceremydigital.com/", image: "https://prometheus.ceremydigital.com/assets/prometheus-cover.jpeg", description: "A tech fable about AI transformation, software leadership, and building systems people can trust.", author: [{ "@id": "https://jeremychan.net/#person" }, { "@type": "Person", name: "Celia Liu" }] },
       { "@type": "VideoObject", name: "LJC Short Talks - Unicode and Web Security", uploadDate: "2020-09-08", embedUrl: "https://www.youtube.com/embed/8fjR4gu2q34", contentUrl: "https://www.youtube.com/watch?v=8fjR4gu2q34", publisher: { "@type": "Organization", name: "London Java Community" }, subjectOf: { "@id": "https://speakerdeck.com/ljcjug/get-to-know-the-unicode-monster-and-dont-let-it-harm-you-jeremy-chan" } },
       { "@type": "VideoObject", name: "Automating your life with Selenium - Lightning Talk", uploadDate: "2020-07-24", embedUrl: "https://www.youtube.com/embed/BfvUmVIcKxk", contentUrl: "https://www.youtube.com/watch?v=BfvUmVIcKxk", publisher: { "@type": "Organization", name: "London Java Community" } },
+      { "@type": "ScholarlyArticle", headline: "Parity Logging with Reserved Space: Towards Efficient Updates and Recovery in Erasure-coded Clustered Storage", datePublished: "2014", url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=suVfybAAAAAJ&citation_for_view=suVfybAAAAAJ:u5HHmVD_uO8C", sameAs: "https://www.usenix.org/conference/fast14/technical-sessions/presentation/chan", pageStart: "163", pageEnd: "176", isPartOf: { "@type": "PublicationEvent", name: "12th USENIX Conference on File and Storage Technologies (FAST 14)" }, author: [{ "@id": "https://jeremychan.net/#person" }, { "@type": "Person", name: "Qian Ding" }, { "@type": "Person", name: "Patrick PC Lee" }, { "@type": "Person", name: "Helen HW Chan" }] },
       { "@type": "Article", headline: "How Google Authenticator, HMAC-Based One-time Password, and Time-based One-time Password Work", datePublished: "2021-02-28", url: "https://levelup.gitconnected.com/how-google-authenticator-hmac-based-one-time-password-and-time-based-one-time-password-work-17c6bdef0deb", author: { "@id": "https://jeremychan.net/#person" } },
       { "@type": "Article", headline: "Using Homebridge to Connect Apple Homekit to Alexa and More", datePublished: "2021-03-10", url: "https://diylifetech.com/how-to-trigger-alexa-routine-from-apple-homekit-automation-and-control-non-homekit-devices-192c102ed753", author: { "@id": "https://jeremychan.net/#person" } }
     ]
@@ -241,7 +253,7 @@ export default function Home() {
   return <>
     <Head>
       <title>Jeremy Chan — AI Platforms & Developer Infrastructure</title>
-      <meta name="description" content="Jeremy Chan builds AI platforms, developer infrastructure and reliable systems from London. Explore his book, talks, technical writing, 3D models and running data." />
+      <meta name="description" content="Jeremy Chan builds AI platforms, developer infrastructure and reliable systems from London. Explore his book, research paper, talks, technical writing, 3D models and running data." />
       <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       <link rel="canonical" href="https://jeremychan.net/" />
       <meta property="og:type" content="website" />
