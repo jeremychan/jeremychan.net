@@ -77,6 +77,20 @@ function Publications() {
     </section>
 
     <section className="publicationSection">
+      <div className="publicationSectionHeader"><p className="chartTitle">PODCAST</p><span className="publicationCount">Weekly · from Dec 2026</span></div>
+      <div className="publicationList">
+        <a className="workItem featured" href="https://theaidiary.jeremychan.net" target="_blank" rel="noreferrer">
+          <span className="workIndex">06</span>
+          <div><strong>The AI Diary</strong><small>Weekly podcast · AI, in plain English</small></div>
+          <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+        </a>
+      </div>
+      <p>A weekly podcast about artificial intelligence — deep dives explained in plain English for software engineers. First episode: “001: Did AI Just Solve the Riemann Hypothesis?” — the 2026 Lean machine-checked proof claims.</p>
+      <a className="projectLink" href="https://open.spotify.com/show/2NfSCLOkD78PXuPVgNef02" target="_blank" rel="noreferrer">Listen on Spotify <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></a>
+      <a className="projectLink" href="https://podcasts.apple.com/us/podcast/the-ai-diary/id6841707259" target="_blank" rel="noreferrer">Listen on Apple Podcasts <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></a>
+    </section>
+
+    <section className="publicationSection">
       <div className="publicationSectionHeader"><p className="chartTitle">RECORDED TALKS</p><span className="publicationCount">2 talks · London Java Community</span></div>
       <div className="publicationList">
         <a className="workItem featured" href="https://www.youtube.com/watch?v=8fjR4gu2q34" target="_blank" rel="noreferrer">
